@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Polymarket OpenNews</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="popup-header">
+        <div>
+          <div class="eyebrow">Polymarket OpenNews</div>
+          <h1>Related news</h1>
+        </div>
+        <div class="actions">
+          <button type="button" id="refresh-btn">Refresh</button>
+          <button type="button" id="settings-btn" class="secondary">Settings</button>
+        </div>
+      </header>
+
+      <section id="status-card" class="status-card">
+        <div id="status-title" class="status-title">Loading</div>
+        <div id="status-text" class="status-text">Reading the current Polymarket page…</div>
+      </section>
+
+      <section id="meta-card" class="meta-card hidden">
+        <div class="meta-label">Event</div>
+        <div id="event-title" class="event-title"></div>
+        <div class="meta-label">Selected query</div>
+        <div id="query-text" class="query-text">Choose a search option below.</div>
+        <div id="fallback-row">
+          <div class="meta-label">Fallback</div>
+          <div id="fallback-text" class="query-text"></div>
+        </div>
+      </section>
+
+      <section id="options-card" class="meta-card hidden">
+        <form id="custom-query-form" class="custom-query-form">
+          <input
+            id="custom-query-input"
+            class="custom-query-input"
+            type="text"
+            placeholder="Try your own query"
+            autocomplete="off"
+          />
+          <button type="submit" id="custom-query-submit">Search</button>
+        </form>
+        <div id="manual-only-hint" class="manual-only-hint hidden">
+          LLM is not configured. Use the search box to query OpenNews directly.
+        </div>
+        <div id="llm-options-block">
+          <div class="meta-label">Search options</div>
+          <div id="options-list" class="options-list"></div>
+        </div>
+      </section>
+
+      <section id="results" class="results"></section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

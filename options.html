@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Polymarket OpenNews Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="settings-shell">
+      <section class="settings-card">
+        <div class="settings-header">
+          <div class="settings-eyebrow">Polymarket OpenNews Popup</div>
+          <h1>Settings</h1>
+          <p>Store your OpenNews token and OpenAI-compatible LLM settings locally so the popup can decide what news to search.</p>
+        </div>
+
+        <form id="settings-form" class="settings-form">
+          <label>
+            <span>OpenNews token</span>
+            <input type="password" id="opennewsToken" placeholder="Token from 6551.io/mcp" autocomplete="off" />
+            <small class="field-help">
+              Get your OpenNews token from
+              <a href="https://6551.io/mcp" target="_blank" rel="noreferrer">6551.io/mcp</a>
+              and paste it here.
+            </small>
+          </label>
+
+          <label>
+            <span>LLM base URL</span>
+            <input type="url" id="llmBaseUrl" placeholder="https://your-provider.example/v1" autocomplete="off" />
+          </label>
+
+          <label>
+            <span>LLM API key</span>
+            <input type="password" id="llmApiKey" placeholder="OpenAI-compatible API key" autocomplete="off" />
+          </label>
+
+          <label>
+            <span>LLM model</span>
+            <input type="text" id="llmModel" placeholder="gpt-4.1-mini or compatible model id" autocomplete="off" />
+          </label>
+
+          <div class="settings-actions">
+            <button type="button" id="reset-btn" class="secondary">Reset</button>
+            <button type="button" id="test-opennews-btn" class="secondary">Test token</button>
+            <button type="submit" class="primary">Save</button>
+          </div>
+        </form>
+
+        <div id="status" class="status-message"></div>
+        <pre id="debug-output" class="debug-output"></pre>
+      </section>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>

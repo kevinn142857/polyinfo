@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Polymarket OpenNews Popup",
+  "version": "0.2.0",
+  "description": "Reads the current Polymarket event page and shows related OpenNews articles in a popup.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": [
+    "https://polymarket.com/*",
+    "https://www.polymarket.com/*",
+    "https://ai.6551.io/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://polymarket.com/*",
+        "https://www.polymarket.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "action": {
+    "default_title": "Polymarket OpenNews Popup",
+    "default_popup": "popup.html"
+  }
+}
